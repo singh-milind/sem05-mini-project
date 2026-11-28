@@ -85,50 +85,50 @@
     {
       "name": "Mumbai",
       "description": "Marine Drive concerts, arena gigs and Bollywood showcases",
-      "image": "resources/mumbai-city.jpg",
-      "imageAlt": "Live events and entertainment in Mumbai"
+      "image": "resources/cities/mumbai.jpg",
+      "imageAlt": "Mumbai skyline seen across the water"
     },
     {
       "name": "Goa",
       "description": "Beach festivals, sunset concerts and coastal experiences",
-      "image": "resources/goa-beach.jpg",
-      "imageAlt": "Live events and music festivals in Goa"
+      "image": "resources/cities/goa.jpg",
+      "imageAlt": "Goa beach lined with palm trees"
     },
     {
       "name": "Jaipur",
       "description": "Heritage celebrations, folk festivals and cultural showcases",
-      "image": "resources/jaipur-heritage.jpg",
-      "imageAlt": "Cultural events and festivals in Jaipur"
+      "image": "resources/cities/jaipur.jpg",
+      "imageAlt": "Hawa Mahal palace in Jaipur"
     },
     {
       "name": "Bengaluru",
       "description": "Concerts, comedy nights and creative experiences across the city",
-      "image": "resources/hero-section-concert.jpg",
-      "imageAlt": "Live entertainment events in Bengaluru"
+      "image": "resources/cities/bengaluru.jpg",
+      "imageAlt": "Bengaluru city at night"
     },
     {
       "name": "New Delhi",
       "description": "Art fairs, music showcases and celebrations across the capital",
-      "image": "resources/culture-festival.jpg",
-      "imageAlt": "Cultural celebrations and arts events in Delhi"
+      "image": "resources/cities/new-delhi.jpg",
+      "imageAlt": "Historic stone monument in New Delhi"
     },
     {
       "name": "Pune",
       "description": "Music festivals, stand-up comedy and campus events around Pune",
-      "image": "resources/comedy-show.jpg",
-      "imageAlt": "Comedy and live shows in Pune"
+      "image": "resources/cities/pune.jpg",
+      "imageAlt": "Pune skyline at sunset"
     },
     {
       "name": "Hyderabad",
       "description": "Live music, food festivals and performances across the city",
-      "image": "resources/hero-section-concert.jpg",
-      "imageAlt": "Live music events in Hyderabad"
+      "image": "resources/cities/hyderabad.jpg",
+      "imageAlt": "Domed historic building in Hyderabad"
     },
     {
       "name": "Kolkata",
       "description": "Cultural festivals, theatre and music from the City of Joy",
-      "image": "resources/culture-festival.jpg",
-      "imageAlt": "Cultural festivals and performances in Kolkata"
+      "image": "resources/cities/kolkata.jpg",
+      "imageAlt": "Bridge crossing a river in Kolkata"
     }
   ]
 }
