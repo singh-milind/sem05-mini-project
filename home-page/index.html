@@ -7,6 +7,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="style.css">
+        <script src="carousel.js" defer></script>
         <title>Event Hub - Home Page</title>
 </head>
     <body>
@@ -96,114 +97,46 @@
             </section>
 
             <section class="featured-section" aria-labelledby="featured-title">
-                <div class="featured-heading">
-                    <div>
+                <div class="featured-heading carousel-heading-row">
+                    <div class="carousel-heading-copy">
                         <p class="section-eyebrow">Trending Now</p>
                         <h2 id="featured-title">Featured Events Across India</h2>
                     </div>
+                    <div class="carousel-controls" role="group" aria-label="Featured events carousel controls" hidden>
+                        <button class="carousel-button" type="button" data-carousel-prev aria-label="Previous events" aria-controls="featured-events-track">
+                            <span aria-hidden="true">&larr;</span>
+                        </button>
+                        <button class="carousel-button" type="button" data-carousel-next aria-label="Next events" aria-controls="featured-events-track">
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </div>
                 </div>
+                <p class="carousel-status" data-carousel-status role="status" aria-live="polite" hidden></p>
 
-                <div class="featured-grid">
-                    <article class="event-card">
-                        <div class="event-image music-event-image">
-                            <img src="resources/hero-section-concert.jpg" alt="Live music festival crowd">
-                            <span class="event-category">Music</span>
-                        </div>
-                        <div class="event-card-content">
-                            <div>
-                                <h3>Sunburn Goa 2026</h3>
-                                <p class="event-meta">18 Dec 2026 · 4:00 PM</p>
-                                <p class="event-location">Vagator Beach, North Goa</p>
-                            </div>
-                            <div class="event-card-footer">
-                                <div>
-                                    <span class="event-price-label">Pass starts at</span>
-                                    <strong>₹2,999 <small>onwards</small></strong>
-                                </div>
-                                <a href="../event-page/index.html">View Details</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="event-card">
-                        <div class="event-image comedy-event-image">
-                            <img src="resources/comedy-show.jpg" alt="Audience enjoying a comedy show">
-                            <span class="event-category">Comedy</span>
-                        </div>
-                        <div class="event-card-content">
-                            <div>
-                                <h3>Canvas Laugh Club</h3>
-                                <p class="event-meta">22 Nov 2026 · 7:30 PM</p>
-                                <p class="event-location">The Habitat, Mumbai</p>
-                            </div>
-                            <div class="event-card-footer">
-                                <div>
-                                    <span class="event-price-label">Tickets from</span>
-                                    <strong>₹799 <small>onwards</small></strong>
-                                </div>
-                                <a href="../event-page/index.html">View Details</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="event-card">
-                        <div class="event-image culture-event-image">
-                            <img src="resources/culture-festival.jpg" alt="Cultural festival celebration">
-                            <span class="event-category">Culture Festivals</span>
-                        </div>
-                        <div class="event-card-content">
-                            <div>
-                                <h3>Rangilo Rajasthan</h3>
-                                <p class="event-meta">22-26 Jan 2027 · 10:00 AM</p>
-                                <p class="event-location">Jawahar Circle, Jaipur</p>
-                            </div>
-                            <div class="event-card-footer">
-                                <div>
-                                    <span class="event-price-label">Pass starts at</span>
-                                    <strong>₹499 <small>onwards</small></strong>
-                                </div>
-                                <a href="../event-page/index.html">View Details</a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
+                <div class="featured-grid carousel-track" id="featured-events-track" data-carousel
+                    role="region" aria-label="Featured events" aria-roledescription="carousel" aria-busy="true" tabindex="0"></div>
             </section>
 
             <section class="cities-section" aria-labelledby="cities-title">
-                <div class="cities-heading">
-                    <p class="section-eyebrow">Regional Hotspots</p>
-                    <h2 id="cities-title">Trending Event Hubs in India</h2>
-                    <p class="section-description">Discover live entertainment and cultural experiences across popular destinations</p>
+                <div class="cities-heading carousel-heading-row">
+                    <div class="carousel-heading-copy">
+                        <p class="section-eyebrow">Regional Hotspots</p>
+                        <h2 id="cities-title">Trending Event Hubs in India</h2>
+                        <p class="section-description">Discover live entertainment and cultural experiences across popular destinations</p>
+                    </div>
+                    <div class="carousel-controls" role="group" aria-label="City carousel controls" hidden>
+                        <button class="carousel-button" type="button" data-carousel-prev aria-label="Previous cities" aria-controls="cities-track">
+                            <span aria-hidden="true">&larr;</span>
+                        </button>
+                        <button class="carousel-button" type="button" data-carousel-next aria-label="Next cities" aria-controls="cities-track">
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </div>
                 </div>
+                <p class="carousel-status" data-carousel-status role="status" aria-live="polite" hidden></p>
 
-                <div class="city-grid">
-                    <a class="city-card city-mumbai" href="../event-page/index.html">
-                        <img src="resources/mumbai-city.jpg" alt="Live events and entertainment in Mumbai">
-                        <div class="city-overlay"></div>
-                        <div class="city-card-content">
-                            <h3>Mumbai</h3>
-                            <p>Marine Drive concerts, arena gigs and Bollywood showcases</p>
-                        </div>
-                    </a>
-
-                    <a class="city-card city-goa" href="../event-page/index.html">
-                        <img src="resources/goa-beach.jpg" alt="Live events and music festivals in Goa">
-                        <div class="city-overlay"></div>
-                        <div class="city-card-content">
-                            <h3>Goa</h3>
-                            <p>Beach festivals, sunset concerts and coastal experiences</p>
-                        </div>
-                    </a>
-
-                    <a class="city-card city-jaipur" href="../event-page/index.html">
-                        <img src="resources/jaipur-heritage.jpg" alt="Cultural events and festivals in Jaipur">
-                        <div class="city-overlay"></div>
-                        <div class="city-card-content">
-                            <h3>Jaipur</h3>
-                            <p>Heritage celebrations, folk festivals and cultural showcases</p>
-                        </div>
-                    </a>
-                </div>
+                <div class="city-grid carousel-track" id="cities-track" data-carousel
+                    role="region" aria-label="Event hubs by city" aria-roledescription="carousel" aria-busy="true" tabindex="0"></div>
             </section>
         </main>
 
