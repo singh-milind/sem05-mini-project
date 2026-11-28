@@ -20,7 +20,23 @@
                     <li><a href="#about">About</a></li>
                 </ul>
             </nav>
-            <a id="profile-button" href="index.html" aria-label="Return to home">👤</a>
+            <div class="profile-menu">
+                <button id="profile-button" type="button" aria-label="Open profile" aria-expanded="false" aria-controls="profile-card">👤</button>
+                <div id="profile-card" class="profile-card" role="region" aria-labelledby="profile-name" hidden>
+                    <div class="profile-card-heading">
+                        <span class="profile-avatar" aria-hidden="true">👤</span>
+                        <div>
+                            <h2 id="profile-name">Guest User</h2>
+                            <p>guest@example.com</p>
+                        </div>
+                    </div>
+                    <p class="profile-demo-note">Demo profile · No bookings yet</p>
+                    <div class="profile-card-links">
+                        <a href="../event-page/index.html">Browse Events</a>
+                        <a href="mailto:support@eventhub.example">Contact Support</a>
+                    </div>
+                </div>
+            </div>
         </header>
         <main class="main-content">
             <section class="hero-section" aria-labelledby="hero-title">

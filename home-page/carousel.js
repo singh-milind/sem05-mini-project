@@ -104,6 +104,34 @@ function initializeCarousel(track) {
     updateControls();
 }
 
+function initializeProfileMenu() {
+    const menu = document.querySelector(".profile-menu");
+    const button = document.querySelector("#profile-button");
+    const card = document.querySelector("#profile-card");
+
+    function setOpen(isOpen) {
+        button.setAttribute("aria-expanded", String(isOpen));
+        card.hidden = !isOpen;
+    }
+
+    button.addEventListener("click", () => {
+        setOpen(button.getAttribute("aria-expanded") !== "true");
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!menu.contains(event.target)) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+            setOpen(false);
+            button.focus();
+        }
+    });
+}
+
 async function loadHomepageContent() {
     const tracks = [...document.querySelectorAll("[data-carousel]")];
 
@@ -138,4 +166,5 @@ async function loadHomepageContent() {
     }
 }
 
+initializeProfileMenu();
 loadHomepageContent();
