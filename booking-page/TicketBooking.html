@@ -10,13 +10,15 @@
     <title>Event Hub - Ticket Booking</title>
 
     <link rel="stylesheet" href="TicketBooking.css">
+    <link rel="stylesheet" href="../home-page/site-shell.css">
+    <script src="TicketBooking.js" defer></script>
 </head>
 
 <body>
 
     <!-- ================= HEADER ================= -->
 
-    <header>
+    <header class="header">
 
         <a class="logo-link" href="../home-page/index.html" aria-label="Event Hub home">
             <img src="../home-page/resources/logo.png" alt="Event Hub Logo" class="logo">
@@ -29,7 +31,23 @@
                 <li><a href="../home-page/index.html#about">About</a></li>
             </ul>
         </nav>
-        <a id="profile-button" href="../home-page/index.html" aria-label="Return to home">👤</a>
+        <div class="profile-menu">
+            <button id="profile-button" type="button" aria-label="Open profile" aria-expanded="false" aria-controls="profile-card">👤</button>
+            <div id="profile-card" class="profile-card" role="region" aria-labelledby="profile-name" hidden>
+                <div class="profile-card-heading">
+                    <span class="profile-avatar" aria-hidden="true">👤</span>
+                    <div>
+                        <h2 id="profile-name">Guest User</h2>
+                        <p>guest@example.com</p>
+                    </div>
+                </div>
+                <p class="profile-demo-note">Demo profile · No bookings yet</p>
+                <div class="profile-card-links">
+                    <a href="../event-page/index.html">Browse Events</a>
+                    <a href="mailto:support@eventhub.example">Contact Support</a>
+                </div>
+            </div>
+        </div>
 
     </header>
 
@@ -239,13 +257,15 @@
 
                 <!-- Name -->
 
-                <label>
+                <label for="attendee-name">
                     Primary Attendee Full Name *
                 </label>
 
                 <input
+                    id="attendee-name"
                     type="text"
-                    value="Madhur dubey"
+                    autocomplete="name"
+                    required
                 >
 
                 <p class="help">
@@ -260,13 +280,15 @@
 
                     <div>
 
-                        <label>
+                        <label for="attendee-email">
                             Email Address (Tickets sent here) *
                         </label>
 
                         <input
+                            id="attendee-email"
                             type="email"
-                            value="madhur.dubey_cs24@gla.ac.in"
+                            autocomplete="email"
+                            required
                         >
 
                     </div>
@@ -274,13 +296,17 @@
 
                     <div>
 
-                        <label>
+                        <label for="attendee-phone">
                             Mobile Number *
                         </label>
 
                         <input
+                            id="attendee-phone"
                             type="tel"
-                            value="7689045542"
+                            autocomplete="tel"
+                            inputmode="numeric"
+                            maxlength="10"
+                            required
                         >
 
                     </div>
@@ -290,7 +316,7 @@
 
                     <div class="button">
 
-                        <button type="submit">
+                        <button type="button">
                             Submit
                         </button>
 
@@ -401,9 +427,7 @@
                             PROMO / STUDENT CODE
                         </b>
 
-                        <span>
-                            Applied (-₹0)
-                        </span>
+                        <span>Not applied</span>
 
                     </div>
 
@@ -411,10 +435,11 @@
 
                         <input
                             type="text"
-                            value="FEST2026"
+                            placeholder="Enter promo code"
+                            aria-label="Promo code"
                         >
 
-                        <button>
+                        <button type="button">
                             Apply
                         </button>
 
@@ -451,7 +476,7 @@
 
                 <!-- Book button -->
 
-                <button class="confirm">
+                <button class="confirm" type="button">
 
                     Confirm Booking &
                     <br>

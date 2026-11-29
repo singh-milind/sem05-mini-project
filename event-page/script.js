@@ -1,29 +1,6 @@
 (function(){
   "use strict";
 
-  /* ---------- Mobile navigation ---------- */
-  var menuToggle = document.getElementById('menuToggle');
-  var mobileNav = document.getElementById('mobileNav');
-
-  function openNav(){
-    closeProfile();
-    mobileNav.setAttribute('data-open', 'true');
-    menuToggle.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeNav(){
-    mobileNav.setAttribute('data-open', 'false');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  }
-  menuToggle.addEventListener('click', openNav);
-  document.querySelectorAll('[data-close-nav]').forEach(function(el){
-    el.addEventListener('click', closeNav);
-  });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape') closeNav();
-  });
-
   /* ---------- Smooth scroll for in-page anchors ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(function(link){
     link.addEventListener('click', function(e){
@@ -71,43 +48,39 @@
   var mobileCtaLabel = document.getElementById('mobileCtaLabel');
   var mobileCtaPrice = document.getElementById('mobileCtaPrice');
   var mobileCtaButton = document.getElementById('mobileCtaButton');
-  var profileToggle = document.getElementById('profileToggle');
-  var profilePanel = document.getElementById('profilePanel');
-  var profileClose = document.getElementById('profileClose');
+  var continueButton = document.getElementById('continueToBooking');
+  var profileToggle = document.getElementById('profile-button');
+  var profilePanel = document.getElementById('profile-card');
 
   function openProfile(){
-    profilePanel.setAttribute('data-open', 'true');
+    profilePanel.hidden = false;
     profileToggle.setAttribute('aria-expanded', 'true');
-    profileClose.focus();
   }
 
   function closeProfile(restoreFocus){
-    profilePanel.setAttribute('data-open', 'false');
+    profilePanel.hidden = true;
     profileToggle.setAttribute('aria-expanded', 'false');
     if(restoreFocus) profileToggle.focus();
   }
 
   profileToggle.addEventListener('click', function(){
-    if(profilePanel.getAttribute('data-open') === 'true'){
+    if(!profilePanel.hidden){
       closeProfile(false);
     }else{
       openProfile();
     }
   });
-  profileClose.addEventListener('click', function(){
-    closeProfile(true);
-  });
   profilePanel.querySelectorAll('a[href^="#"]').forEach(function(link){
     link.addEventListener('click', function(){ closeProfile(false); });
   });
   document.addEventListener('click', function(e){
-    if(profilePanel.getAttribute('data-open') === 'true' &&
+    if(!profilePanel.hidden &&
       !profilePanel.contains(e.target) && !profileToggle.contains(e.target)){
       closeProfile(false);
     }
   });
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && profilePanel.getAttribute('data-open') === 'true'){
+    if(e.key === 'Escape' && !profilePanel.hidden){
       closeProfile(true);
     }
   });
@@ -117,19 +90,25 @@
   }
 
   function setTicketQuantity(card, quantity){
-    var nextQuantity = Math.max(0, quantity);
+    var limit = Number(card.getAttribute('data-ticket-limit'));
+    var nextQuantity = Math.min(limit, Math.max(0, quantity));
     var addButton = card.querySelector('[data-select-ticket]');
     var quantityControls = card.querySelector('.ticket-quantity');
     var quantityOutput = card.querySelector('[data-ticket-quantity]');
     var ticketName = card.querySelector('[data-ticket-name]').textContent.trim();
+    var addQuantityButton = card.querySelector('[data-quantity-step="1"]');
 
     card.setAttribute('data-quantity', String(nextQuantity));
     quantityOutput.textContent = String(nextQuantity);
     quantityControls.hidden = nextQuantity === 0;
     card.classList.toggle('is-selected', nextQuantity > 0);
-    addButton.textContent = nextQuantity > 0 ? 'Add another' : 'Add to selection';
+    addButton.disabled = nextQuantity >= limit;
+    addButton.textContent = addButton.disabled ? 'Pass limit reached' :
+      (nextQuantity > 0 ? 'Add another' : 'Add to selection');
+    addQuantityButton.disabled = nextQuantity >= limit;
     addButton.setAttribute('aria-label',
-      (nextQuantity > 0 ? 'Add another ' : 'Add ') + ticketName + ' pass');
+      (addButton.disabled ? 'Maximum ' : (nextQuantity > 0 ? 'Add another ' : 'Add ')) +
+      ticketName + ' pass');
     updateTicketSummary();
   }
 
@@ -144,16 +123,27 @@
     });
 
     ticketSummary.hidden = totalCount === 0;
+    continueButton.disabled = totalCount === 0;
     document.getElementById('ticketSelectionCount').textContent =
       totalCount + (totalCount === 1 ? ' pass' : ' passes');
     document.getElementById('ticketSelectionTotal').textContent = formatRupees(totalPrice);
-    document.getElementById('profileTicketCount').textContent = String(totalCount);
-    document.getElementById('profileTicketTotal').textContent = formatRupees(totalPrice);
 
     mobileCtaLabel.textContent = totalCount ? 'Estimated total' : 'Tickets from';
     mobileCtaPrice.textContent = totalCount ? formatRupees(totalPrice) : '\u20b92,999';
     mobileCtaButton.textContent = totalCount ? 'Review tickets' : 'Book Tickets';
   }
+
+  continueButton.addEventListener('click', function(){
+    var selectedCard = ticketCards.find(function(card){
+      return Number(card.getAttribute('data-quantity')) > 0;
+    });
+    if(!selectedCard) return;
+
+    var bookingUrl = new URL('../booking-page/TicketBooking.html', window.location.href);
+    bookingUrl.searchParams.set('pass', selectedCard.querySelector('[data-ticket-name]').textContent.trim());
+    bookingUrl.searchParams.set('quantity', selectedCard.getAttribute('data-quantity'));
+    window.location.assign(bookingUrl.toString());
+  });
 
   ticketCards.forEach(function(card){
     var addButton = card.querySelector('[data-select-ticket]');
@@ -161,12 +151,21 @@
     card.setAttribute('data-quantity', '0');
 
     addButton.addEventListener('click', function(){
+      ticketCards.forEach(function(other){
+        if(other !== card) setTicketQuantity(other, 0);
+      });
       setTicketQuantity(card, Number(card.getAttribute('data-quantity')) + 1);
     });
     quantityControls.querySelectorAll('[data-quantity-step]').forEach(function(button){
       button.addEventListener('click', function(){
-        setTicketQuantity(card, Number(card.getAttribute('data-quantity')) +
-          Number(button.getAttribute('data-quantity-step')));
+        var nextQuantity = Number(card.getAttribute('data-quantity')) +
+          Number(button.getAttribute('data-quantity-step'));
+        if(nextQuantity > 0){
+          ticketCards.forEach(function(other){
+            if(other !== card) setTicketQuantity(other, 0);
+          });
+        }
+        setTicketQuantity(card, nextQuantity);
       });
     });
   });
@@ -203,19 +202,17 @@
 
   var saveEvent = document.getElementById('saveEvent');
   var eventFeedback = document.getElementById('eventFeedback');
-  var savedEventKey = 'eventyatra-sunburn-goa-2026-saved';
+  var savedEventKey = 'eventhub-sunburn-goa-2026-saved';
 
   function updateSaveButton(isSaved){
     saveEvent.setAttribute('aria-pressed', String(isSaved));
     saveEvent.querySelector('span').textContent = isSaved ? 'Saved to your events' : 'Save event';
-    document.getElementById('profileSavedState').textContent = isSaved ? 'Saved' : 'Not saved';
   }
 
   try{
     updateSaveButton(window.localStorage.getItem(savedEventKey) === 'true');
   }catch(error){
     console.error('Unable to read saved event preference.', error);
-    document.getElementById('profileSavedState').textContent = 'Unavailable';
   }
 
   saveEvent.addEventListener('click', function(){
@@ -269,7 +266,7 @@
     var calendarLines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//EventYatra//Sunburn Goa 2026//EN',
+      'PRODID:-//Event Hub//Sunburn Goa 2026//EN',
       'CALSCALE:GREGORIAN',
       'BEGIN:VEVENT',
       'UID:sunburn-goa-2026@eventyatra.local',
@@ -297,15 +294,15 @@
   /* ---------- Lightbox gallery ---------- */
   var galleryImages = [
     {
-      src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCl4NWuWt-6VTMy_dZbNM-a9TxADwsRvfRBMp15keTxlXUeOFAxmgODNGRuFcFb04X6KIqzjQVrPtysdIpSw_yPFd_nP3ykGBrlLlTwWFQOMKi3hxjc-McT0NXR4pG2AgS7IOntcW2ePiXWCa0923FTCKqJz0bIrpK_HcS2fSCFIP7FtEU5so9NMFQnGYIJ2Kk0uynVqyV4CWHwcBopIrero1etulPXojCiiBuOYhs7t4vdRDyskEkP',
+      src: '../home-page/resources/events/nh7-weekender.jpg',
       caption: 'The 2026 Solaris Sun-Arena mainstage at dusk'
     },
     {
-      src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBMnFH2X18WZ06NE40lg-PI4-pHjKaPlw_dz_zEaXQh3yu_wRZ4NHCVzuS6ZJSgxGODNXzBnKhP0ve9XpTr-aWlEt6Qt5Tcq59OQYDBrvmRxDSSGGVx-qvs7aYTj9ojcsrEoonjZQXNa-5lq2NwyDXfTCBBXS5sgipS5J6EiG4pTdN1MsatHw5soehfJj6MwjDMmyJU_iKtF6yxq22YUCdLtvl7UmqM5n66MkmSytvneA4YOD5ryblC',
+      src: '../home-page/resources/events/sunburn-goa.jpg',
       caption: 'Laser and light show over the crowd at Vagator Beach'
     },
     {
-      src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB4weevEKirEfvXQtoJkITu8ojFei9SMOv2aYnZVOWrCzSf8UKVsgVf0X75Iq6YDwB9d8oExrlH59aJq0r98_Wv1QihuPkXVZBvijdGSCoRKLgxPf5d2MSec0kGtno_16i9zH0PwdHrJpSM7jSCyW9JKoeEU2slms60CbstVmVpLa4xH8ZgPoIGHn8I4yjgCdT9jJZGicKmBxdylRsSbIij0aFkgd9GaDE2RImhYV_CHV-tfnDjrShC',
+      src: '../home-page/resources/cities/goa.jpg',
       caption: 'Vagator Beach Arena — the festival venue'
     }
   ];

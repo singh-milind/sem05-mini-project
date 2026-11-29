@@ -1,7 +1,7 @@
 /* =====================================================
    TicketBooking.js
    Works with TicketBooking.html + TicketBooking.css
-   (no changes to the HTML/CSS are required)
+   Demo ticket selection, attendee validation, and confirmation flow.
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -14,8 +14,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Promo codes: type "percent" or "flat"
     const PROMO_CODES = {
-        FEST2026:  { type: "flat",    value: 100 },    // matches the original design (-₹0)
-        STUDENT10: { type: "percent", value: 100 },
+        FEST2026:  { type: "flat",    value: 100 },
+        STUDENT10: { type: "percent", value: 10 },
         SUNBURN200: { type: "flat",   value: 200 }
     };
 
@@ -48,10 +48,33 @@ document.addEventListener("DOMContentLoaded", function () {
     const submitBtn   = document.querySelector(".two-inputs .button button");
 
     const confirmBtn  = document.querySelector(".confirm");
+    const profileButton = document.querySelector("#profile-button");
+    const profileCard = document.querySelector("#profile-card");
 
     // State
     let appliedPromo = null;          // { code, ...rule }
     let attendeeSaved = false;
+
+    profileButton.addEventListener("click", function () {
+        const isOpen = profileButton.getAttribute("aria-expanded") === "true";
+        profileButton.setAttribute("aria-expanded", String(!isOpen));
+        profileCard.hidden = isOpen;
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!profileCard.contains(event.target) && !profileButton.contains(event.target)) {
+            profileButton.setAttribute("aria-expanded", "false");
+            profileCard.hidden = true;
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && profileButton.getAttribute("aria-expanded") === "true") {
+            profileButton.setAttribute("aria-expanded", "false");
+            profileCard.hidden = true;
+            profileButton.focus();
+        }
+    });
 
 
     /* =========================
@@ -390,8 +413,11 @@ document.addEventListener("DOMContentLoaded", function () {
        CONFIRM BOOKING
     ========================= */
 
-    function showModal(html) {
+    function showModal(bookingId, selected, quantity, total) {
         const overlay = document.createElement("div");
+        overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-modal", "true");
+        overlay.setAttribute("aria-labelledby", "booking-confirmation-title");
         overlay.style.cssText =
             "position:fixed;inset:0;background:rgba(15,23,42,0.55);" +
             "display:flex;align-items:center;justify-content:center;z-index:999;";
@@ -401,19 +427,47 @@ document.addEventListener("DOMContentLoaded", function () {
             "background:white;padding:30px;border-radius:15px;max-width:420px;" +
             "width:90%;text-align:center;border-top:8px solid #ff7117;" +
             "box-shadow:0 10px 30px rgba(0,0,0,0.2);";
-        card.innerHTML = html +
-            '<button id="modal-close" style="margin-top:20px;padding:12px 30px;' +
-            'border:none;border-radius:10px;background:#ff7117;color:white;' +
-            'font-size:16px;font-weight:bold;cursor:pointer;">OK</button>';
+
+        const title = document.createElement("h2");
+        title.id = "booking-confirmation-title";
+        title.textContent = "Booking Confirmed";
+        card.appendChild(title);
+
+        function addLine(label, value) {
+            const line = document.createElement("p");
+            const labelElement = document.createElement("strong");
+            labelElement.textContent = label;
+            line.append(labelElement, document.createTextNode(" " + value));
+            card.appendChild(line);
+        }
+
+        addLine("Booking ID:", bookingId);
+        addLine("Passes:", selected.name + " × " + quantity);
+        addLine("Attendee:", nameInput.value.trim());
+        addLine("Tickets sent to:", emailInput.value.trim());
+        addLine("Total:", formatINR(total));
+
+        const note = document.createElement("p");
+        note.textContent = "Demo only. No real payment was processed.";
+        card.appendChild(note);
+
+        const closeButton = document.createElement("button");
+        closeButton.type = "button";
+        closeButton.textContent = "OK";
+        closeButton.style.cssText =
+            "margin-top:20px;padding:12px 30px;border:none;border-radius:10px;" +
+            "background:#ff7117;color:white;font-size:16px;font-weight:bold;cursor:pointer;";
+        card.appendChild(closeButton);
 
         overlay.appendChild(card);
         document.body.appendChild(overlay);
 
         function close() { overlay.remove(); }
-        card.querySelector("#modal-close").addEventListener("click", close);
+        closeButton.addEventListener("click", close);
         overlay.addEventListener("click", function (e) {
             if (e.target === overlay) close();
         });
+        closeButton.focus();
     }
 
     confirmBtn.addEventListener("click", function () {
@@ -439,15 +493,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const bookingId = "EE" + Date.now().toString().slice(-8);
         showToast("Booking confirmed! ID: " + bookingId, "success");
 
-        showModal(
-            "<h2>🎉 Booking Confirmed</h2>" +
-            "<p><b>Booking ID:</b> " + bookingId + "</p>" +
-            "<p><b>" + c.selected.name + "</b> × " + c.qty + "</p>" +
-            "<p><b>Attendee:</b> " + nameInput.value.trim() + "</p>" +
-            "<p>Tickets will be sent to<br>" + emailInput.value.trim() + "</p>" +
-            "<p style='font-size:22px'><b>Total: " + formatINR(c.total) + "</b></p>" +
-            "<p style='font-size:12px;color:#64748b'>Demo only. No real payment was processed.</p>"
-        );
+        showModal(bookingId, c.selected, c.qty, c.total);
     });
 
 
@@ -456,10 +502,31 @@ document.addEventListener("DOMContentLoaded", function () {
        (matches the order summary shown in the HTML: 2 × General Admission)
     ========================= */
 
-    const firstTicket = tickets[0];
-    firstTicket.querySelector('input[type="radio"]').checked = true;
-    firstTicket.querySelector("select").value = "2";
+    const searchParams = new URLSearchParams(window.location.search);
+    const requestedPass = searchParams.get("pass");
+    const requestedQuantity = searchParams.get("quantity");
 
-    applyPromo(true);  // applies FEST2026 already typed in the box (no toast on load)
+    if (requestedPass !== null || requestedQuantity !== null) {
+        const requestedTicket = Array.from(tickets).find(function (ticket) {
+            return ticket.querySelector('input[type="radio"]').value === requestedPass;
+        });
+        const quantityIsValid = requestedTicket &&
+            Array.from(requestedTicket.querySelectorAll("select option")).some(function (option) {
+                return option.value === requestedQuantity && Number(option.value) > 0;
+            });
+
+        if (quantityIsValid) {
+            requestedTicket.querySelector('input[type="radio"]').checked = true;
+            requestedTicket.querySelector("select").value = requestedQuantity;
+        } else {
+            showToast("The selected ticket link is invalid. Please choose a pass.", "error");
+        }
+    } else {
+        const firstTicket = tickets[0];
+        firstTicket.querySelector('input[type="radio"]').checked = true;
+        firstTicket.querySelector("select").value = "2";
+    }
+
+    applyPromo(true);
     updateSummary();
 });
