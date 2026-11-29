@@ -1,10 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title>EventEase - Ticket Booking Platform</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Event Hub - Ticket Booking</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="TicketBooking.css">
 </head>
 
 <body>
@@ -13,35 +18,18 @@
 
     <header>
 
-        <div class="logo">
-            <b>🟠 EventEase</b>
-            <small>DISCOVER • BOOK • INDIA</small>
-        </div>
+        <a class="logo-link" href="../home-page/index.html" aria-label="Event Hub home">
+            <img src="../home-page/resources/logo.png" alt="Event Hub Logo" class="logo">
+        </a>
 
-        <h2>EventEase</h2>
-
-        <div class="location">
-            📍 IN All India
-        </div>
-
-        <nav>
-            <a href="#">Home</a>
-            <a href="#">Events</a>
-            <a href="#">Categories</a>
-            <a href="#">About</a>
-
-            <a href="#" class="active">
-                Booking
-            </a>
+        <nav class="nav-bar" aria-label="Primary navigation">
+            <ul class="nav-links">
+                <li><a href="../home-page/index.html">Home</a></li>
+                <li><a href="../event-page/index.html">Events</a></li>
+                <li><a href="../home-page/index.html#about">About</a></li>
+            </ul>
         </nav>
-
-        <button class="explore">
-            Explore Events
-        </button>
-
-        <div class="profile">
-            👤
-        </div>
+        <a id="profile-button" href="../home-page/index.html" aria-label="Return to home">👤</a>
 
     </header>
 
@@ -494,6 +482,26 @@
         </aside>
 
     </main>
+
+    <footer class="site-footer" id="about">
+        <div class="footer-intro">
+            <div class="footer-brand"><img src="../home-page/resources/logo.png" alt="Event Hub Logo"><span>Event Hub</span></div>
+            <p>Discover concerts, comedy shows, and cultural festivals happening across India.</p>
+        </div>
+        <div class="footer-links">
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <a href="../home-page/index.html">Home</a>
+                <a href="../event-page/index.html">Events</a>
+                <a href="../home-page/index.html#about">About</a>
+            </nav>
+            <nav class="footer-utility-links" aria-label="Support links">
+                <a href="../home-page/index.html#about">Help Center</a>
+                <a href="mailto:support@eventhub.example">Contact Us</a>
+                <a href="../home-page/index.html#about">Privacy</a>
+            </nav>
+        </div>
+        <p class="footer-copyright">© 2026 Event Hub. All rights reserved.</p>
+    </footer>
 
 </body>
 

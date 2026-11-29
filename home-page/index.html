@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">    
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <script src="carousel.js" defer></script>
+        <title>Event Hub - Home Page</title>
+</head>
+    <body>
+        <header class="header">
+            <a href="index.html" aria-label="Event Hub home"><img src="resources/logo.png" alt="Event Hub Logo" class="logo"></a>
+            <nav class="nav-bar" aria-label="Primary navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="../event-page/index.html">Events</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+            <div class="profile-menu">
+                <button id="profile-button" type="button" aria-label="Open profile" aria-expanded="false" aria-controls="profile-card">👤</button>
+                <div id="profile-card" class="profile-card" role="region" aria-labelledby="profile-name" hidden>
+                    <div class="profile-card-heading">
+                        <span class="profile-avatar" aria-hidden="true">👤</span>
+                        <div>
+                            <h2 id="profile-name">Guest User</h2>
+                            <p>guest@example.com</p>
+                        </div>
+                    </div>
+                    <p class="profile-demo-note">Demo profile · No bookings yet</p>
+                    <div class="profile-card-links">
+                        <a href="../event-page/index.html">Browse Events</a>
+                        <a href="mailto:support@eventhub.example">Contact Support</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="main-content">
+            <section class="hero-section" aria-labelledby="hero-title">
+                <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
+                <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+
+                <div class="hero-content">
+                    <div class="hero-eyebrow">
+                        India's Premier Ticketing Gateway
+                    </div>
+
+                    <h1 id="hero-title">India's Events.<br>
+                        <span>Your Next Experience.</span>
+                    </h1>
+
+                    <p id="hero-description">
+                        From live concerts and college fests to tech conferences,
+                        sports and cultural celebrations — discover what's happening
+                        across India.
+                    </p>
+                </div>
+
+                <div class="image-container">
+                    <div class="hero-image-frame">
+                        <img class="hero-image" src="resources/hero-section-concert.jpg" alt="Crowd enjoying a live concert">
+                        <div class="image-gradient" aria-hidden="true"></div>
+                        <div class="event-stat-card">
+                            <div class="event-stat-copy">
+                                <strong>1,850+ Verified Events</strong>
+                                <span>Live booking across 15+ cities</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="categories-section" aria-labelledby="categories-title">
+                <div class="categories-heading">
+                    <div>
+                        <p class="section-eyebrow">Curated Genres</p>
+                        <h2 id="categories-title">Explore by Category</h2>
+                        <p class="section-description">Handpicked experiences curated across India</p>
+                    </div>
+                </div>
+
+                <div class="category-grid">
+                    <a class="category-card" href="../event-page/index.html">
+                        <div class="category-card-top">
+                            <h3>Music</h3>
+                            <span>140+ Gigs</span>
+                        </div>
+                        <p>Live concerts, festivals and music shows from India's most exciting artists.</p>
+                        <strong>Browse gigs</strong>
+                    </a>
+
+                    <a class="category-card" href="../event-page/index.html">
+                        <div class="category-card-top">
+                            <h3>Comedy</h3>
+                            <span>90+ Shows</span>
+                        </div>
+                        <p>Stand-up comedy and entertainment shows from top Indian comedians.</p>
+                        <strong>Browse shows</strong>
+                    </a>
+
+                    <a class="category-card" href="../event-page/index.html">
+                        <div class="category-card-top">
+                            <h3>Culture Festivals</h3>
+                            <span>110+ Fairs</span>
+                        </div>
+                        <p>Indian cultural celebrations, exhibitions and festivals across the country.</p>
+                        <strong>Explore culture</strong>
+                    </a>
+                </div>
+            </section>
+
+            <section class="featured-section" aria-labelledby="featured-title">
+                <div class="featured-heading carousel-heading-row">
+                    <div class="carousel-heading-copy">
+                        <p class="section-eyebrow">Trending Now</p>
+                        <h2 id="featured-title">Featured Events Across India</h2>
+                    </div>
+                    <div class="carousel-controls" role="group" aria-label="Featured events carousel controls" hidden>
+                        <button class="carousel-button" type="button" data-carousel-prev aria-label="Previous events" aria-controls="featured-events-track">
+                            <span aria-hidden="true">&larr;</span>
+                        </button>
+                        <button class="carousel-button" type="button" data-carousel-next aria-label="Next events" aria-controls="featured-events-track">
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </div>
+                </div>
+                <p class="carousel-status" data-carousel-status role="status" aria-live="polite" hidden></p>
+
+                <div class="featured-grid carousel-track" id="featured-events-track" data-carousel
+                    role="region" aria-label="Featured events" aria-roledescription="carousel" aria-busy="true" tabindex="0"></div>
+            </section>
+
+            <section class="cities-section" aria-labelledby="cities-title">
+                <div class="cities-heading carousel-heading-row">
+                    <div class="carousel-heading-copy">
+                        <p class="section-eyebrow">Regional Hotspots</p>
+                        <h2 id="cities-title">Trending Event Hubs in India</h2>
+                        <p class="section-description">Discover live entertainment and cultural experiences across popular destinations</p>
+                    </div>
+                    <div class="carousel-controls" role="group" aria-label="City carousel controls" hidden>
+                        <button class="carousel-button" type="button" data-carousel-prev aria-label="Previous cities" aria-controls="cities-track">
+                            <span aria-hidden="true">&larr;</span>
+                        </button>
+                        <button class="carousel-button" type="button" data-carousel-next aria-label="Next cities" aria-controls="cities-track">
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </div>
+                </div>
+                <p class="carousel-status" data-carousel-status role="status" aria-live="polite" hidden></p>
+
+                <div class="city-grid carousel-track" id="cities-track" data-carousel
+                    role="region" aria-label="Event hubs by city" aria-roledescription="carousel" aria-busy="true" tabindex="0"></div>
+            </section>
+        </main>
+
+        <footer class="site-footer" id="about">
+            <div class="footer-intro">
+                <div class="footer-brand">
+                    <img src="resources/logo.png" alt="Event Hub Logo">
+                    <span>Event Hub</span>
+                </div>
+                <p>Discover concerts, comedy shows, and cultural festivals happening across India.</p>
+            </div>
+            <div class="footer-links">
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="index.html">Home</a>
+                    <a href="../event-page/index.html">Events</a>
+                    <a href="#about">About</a>
+                </nav>
+                <nav class="footer-utility-links" aria-label="Support links">
+                    <a href="#about">Help Center</a>
+                    <a href="mailto:support@eventhub.example">Contact Us</a>
+                    <a href="#about">Privacy</a>
+                </nav>
+            </div>
+            <p class="footer-copyright">© 2026 Event Hub. All rights reserved.</p>
+        </footer>
+
+    </body>
+</html>

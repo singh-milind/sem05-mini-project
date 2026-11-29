@@ -1,0 +1,104 @@
+{
+  "description": "Image sources and photographer credits for homepage event and city cards.",
+  "license": "https://unsplash.com/license",
+  "images": [
+    {
+      "file": "sunburn-goa.jpg",
+      "photographer": "Andres Medina",
+      "profile": "https://unsplash.com/@kiyoshi_jpg",
+      "source": "https://unsplash.com/photos/a-crowd-of-people-standing-around-a-stage-sak1zDmsbg0"
+    },
+    {
+      "file": "canvas-laugh-club.jpg",
+      "photographer": "Anita Jankovic",
+      "profile": "https://unsplash.com/@dslr_newb",
+      "source": "https://unsplash.com/photos/a-man-standing-in-front-of-a-red-curtain-holding-a-microphone-aW1ZmXO0mMY"
+    },
+    {
+      "file": "rangilo-rajasthan.jpg",
+      "photographer": "Tanmay Abhay Mahajan",
+      "profile": "https://unsplash.com/@tanmayabhaymahajan",
+      "source": "https://unsplash.com/photos/people-in-traditional-indian-attire-dancing-in-a-street-celebration-lfOTUt79H98"
+    },
+    {
+      "file": "nh7-weekender.jpg",
+      "photographer": "Philipp Hubert",
+      "profile": "https://unsplash.com/@philipphubert",
+      "source": "https://unsplash.com/photos/crowd-at-an-outdoor-music-festival-with-stage-gjhfCqxhnvo"
+    },
+    {
+      "file": "india-art-fair.jpg",
+      "photographer": "ONUR KURT",
+      "profile": "https://unsplash.com/@bykurt",
+      "source": "https://unsplash.com/photos/two-people-viewing-paintings-in-a-modern-art-gallery-QLJShMiMepA"
+    },
+    {
+      "file": "jaipur-literature-festival.jpg",
+      "photographer": "Luna Wang",
+      "profile": "https://unsplash.com/@lunawangjl",
+      "source": "https://unsplash.com/photos/a-person-sitting-at-a-table-with-a-bunch-of-books-HwnvSFeAhPk"
+    },
+    {
+      "file": "mumbai-live-sessions.jpg",
+      "photographer": "Ritupon Baishya",
+      "profile": "https://unsplash.com/@clynt",
+      "source": "https://unsplash.com/photos/crowd-watching-live-street-music-performance-oQvZkLtGymE"
+    },
+    {
+      "file": "goa-sunset-festival.jpg",
+      "photographer": "Neha Keswani",
+      "profile": "https://unsplash.com/@nehakswn",
+      "source": "https://unsplash.com/photos/people-on-beach-during-sunset-vTXi0mEbTUg"
+    }
+  ],
+  "cities": [
+    {
+      "file": "mumbai.jpg",
+      "photographer": "Zoshua Colah",
+      "profile": "https://unsplash.com/@zoshuacolah",
+      "source": "https://unsplash.com/photos/city-skyline-is-seen-across-a-body-of-water-Z2SFnEVfqUE"
+    },
+    {
+      "file": "goa.jpg",
+      "photographer": "Nagarjuna Reddy",
+      "profile": "https://unsplash.com/@nagarjuna_reddy",
+      "source": "https://unsplash.com/photos/a-view-of-a-beach-with-palm-trees-and-the-ocean-f34HITdQAec"
+    },
+    {
+      "file": "jaipur.jpg",
+      "photographer": "Ankit Karnany",
+      "profile": "https://unsplash.com/@nktkarnany",
+      "source": "https://unsplash.com/photos/hawa-mahal-palace-in-jaipur-india-v3LLR6Ip7yA"
+    },
+    {
+      "file": "bengaluru.jpg",
+      "photographer": "Smaran Bhat",
+      "profile": "https://unsplash.com/@smaran_bhat",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-at-night-from-a-high-rise-DLO6vf6lsr0"
+    },
+    {
+      "file": "new-delhi.jpg",
+      "photographer": "Ahmad Attari",
+      "profile": "https://unsplash.com/@ahmadattari192",
+      "source": "https://unsplash.com/photos/a-stone-monument-in-a-courtyard-with-arches-NlAxq3eA6Ok"
+    },
+    {
+      "file": "pune.jpg",
+      "photographer": "Harshit Suryawanshi",
+      "profile": "https://unsplash.com/@harshit_suryawanshi",
+      "source": "https://unsplash.com/photos/the-sun-is-setting-over-a-city-with-tall-buildings-4U2kSoQxCv0"
+    },
+    {
+      "file": "hyderabad.jpg",
+      "photographer": "Hemanth Pavalla",
+      "profile": "https://unsplash.com/@hannu9948",
+      "source": "https://unsplash.com/photos/a-large-white-building-with-two-domes-on-top-of-it-ihpE9IkXS6M"
+    },
+    {
+      "file": "kolkata.jpg",
+      "photographer": "Suprabhat Mondal",
+      "profile": "https://unsplash.com/@suprabhatmondal",
+      "source": "https://unsplash.com/photos/a-bridge-that-is-over-a-body-of-water-fOk9xfMLd4k"
+    }
+  ]
+}

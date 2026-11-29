@@ -1,0 +1,134 @@
+{
+  "events": [
+    {
+      "title": "Sunburn Goa 2026",
+      "category": "Music",
+      "image": "resources/events/sunburn-goa.jpg",
+      "imageAlt": "Crowd at a night-time music festival around a stage",
+      "date": "18 Dec 2026 · 4:00 PM",
+      "location": "Vagator Beach, North Goa",
+      "priceLabel": "Pass starts at",
+      "price": "₹2,999"
+    },
+    {
+      "title": "Canvas Laugh Club",
+      "category": "Comedy",
+      "image": "resources/events/canvas-laugh-club.jpg",
+      "imageAlt": "Comedian performing on stage in front of red curtains",
+      "date": "22 Nov 2026 · 7:30 PM",
+      "location": "The Habitat, Mumbai",
+      "priceLabel": "Tickets from",
+      "price": "₹799"
+    },
+    {
+      "title": "Rangilo Rajasthan",
+      "category": "Culture Festivals",
+      "image": "resources/events/rangilo-rajasthan.jpg",
+      "imageAlt": "People in traditional Indian attire dancing in a street celebration",
+      "date": "22-26 Jan 2027 · 10:00 AM",
+      "location": "Jawahar Circle, Jaipur",
+      "priceLabel": "Pass starts at",
+      "price": "₹499"
+    },
+    {
+      "title": "NH7 Weekender",
+      "category": "Music",
+      "image": "resources/events/nh7-weekender.jpg",
+      "imageAlt": "Crowd at an outdoor music festival with a stage",
+      "date": "2026 · Dates to be announced",
+      "location": "Pune, Maharashtra",
+      "priceLabel": "Pass starts at",
+      "price": "₹2,499"
+    },
+    {
+      "title": "India Art Fair",
+      "category": "Art & Culture",
+      "image": "resources/events/india-art-fair.jpg",
+      "imageAlt": "Two people viewing paintings in a modern art gallery",
+      "date": "2026 · Dates to be announced",
+      "location": "New Delhi, India",
+      "priceLabel": "Tickets from",
+      "price": "₹500"
+    },
+    {
+      "title": "Jaipur Literature Festival",
+      "category": "Literature",
+      "image": "resources/events/jaipur-literature-festival.jpg",
+      "imageAlt": "A person seated at a table with books at a book fair",
+      "date": "2027 · Dates to be announced",
+      "location": "Jaipur, Rajasthan",
+      "priceLabel": "Pass starts at",
+      "price": "₹999"
+    },
+    {
+      "title": "Mumbai Live Sessions",
+      "category": "Live Music",
+      "image": "resources/events/mumbai-live-sessions.jpg",
+      "imageAlt": "Crowd watching a live street music performance",
+      "date": "2026 · Dates to be announced",
+      "location": "Mumbai, Maharashtra",
+      "priceLabel": "Tickets from",
+      "price": "₹1,199"
+    },
+    {
+      "title": "Goa Sunset Festival",
+      "category": "Festival",
+      "image": "resources/events/goa-sunset-festival.jpg",
+      "imageAlt": "People on Vagator Beach in Goa during sunset",
+      "date": "2026 · Dates to be announced",
+      "location": "Goa, India",
+      "priceLabel": "Pass starts at",
+      "price": "₹1,499"
+    }
+  ],
+  "cities": [
+    {
+      "name": "Mumbai",
+      "description": "Marine Drive concerts, arena gigs and Bollywood showcases",
+      "image": "resources/cities/mumbai.jpg",
+      "imageAlt": "Mumbai skyline seen across the water"
+    },
+    {
+      "name": "Goa",
+      "description": "Beach festivals, sunset concerts and coastal experiences",
+      "image": "resources/cities/goa.jpg",
+      "imageAlt": "Goa beach lined with palm trees"
+    },
+    {
+      "name": "Jaipur",
+      "description": "Heritage celebrations, folk festivals and cultural showcases",
+      "image": "resources/cities/jaipur.jpg",
+      "imageAlt": "Hawa Mahal palace in Jaipur"
+    },
+    {
+      "name": "Bengaluru",
+      "description": "Concerts, comedy nights and creative experiences across the city",
+      "image": "resources/cities/bengaluru.jpg",
+      "imageAlt": "Bengaluru city at night"
+    },
+    {
+      "name": "New Delhi",
+      "description": "Art fairs, music showcases and celebrations across the capital",
+      "image": "resources/cities/new-delhi.jpg",
+      "imageAlt": "Historic stone monument in New Delhi"
+    },
+    {
+      "name": "Pune",
+      "description": "Music festivals, stand-up comedy and campus events around Pune",
+      "image": "resources/cities/pune.jpg",
+      "imageAlt": "Pune skyline at sunset"
+    },
+    {
+      "name": "Hyderabad",
+      "description": "Live music, food festivals and performances across the city",
+      "image": "resources/cities/hyderabad.jpg",
+      "imageAlt": "Domed historic building in Hyderabad"
+    },
+    {
+      "name": "Kolkata",
+      "description": "Cultural festivals, theatre and music from the City of Joy",
+      "image": "resources/cities/kolkata.jpg",
+      "imageAlt": "Bridge crossing a river in Kolkata"
+    }
+  ]
+}
